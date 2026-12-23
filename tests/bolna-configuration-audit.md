@@ -1,12 +1,12 @@
 # Bolna configuration audit
 
-Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 13:17:48 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
+Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 13:20:30 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
 
 | Area | Check | Result | Actual |
 |---|---|---|---|
 | Identity | Agent ID | PASS | bf790f18-bdb0-4187-8de2-1193c218daf1 |
 | Identity | Agent name | PASS | Airtel Internet Support |
-| Prompt | English system prompt == bolna/system_prompt.md | PASS | 6554 chars |
+| Prompt | English system prompt == bolna/system_prompt.md | PASS | 7050 chars |
 | Prompt | Hindi-track system prompt == repo prompt | PASS |  |
 | Prompt | Welcome message (English) == user's opening script | PASS | Hello! Thank you for calling Airtel Internet Support. I'm yo |
 | Prompt | Hindi welcome == user's Hindi opening | PASS |  |
@@ -51,7 +51,7 @@ Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` 
 | Speech | en: TTS voice configured | PASS | elevenlabs eleven_turbo_v2_5 Tripti - Calm and Clear |
 | Speech | hi: STT configured | PASS | bolna syl hi |
 | Speech | hi: TTS voice configured | PASS | elevenlabs eleven_turbo_v2_5 Tripti - Soothing Customer Care Agent |
-| LLM | model / temperature | PASS | openai gpt-4.1-mini temp 0.2 max_tokens 250 |
+| LLM | model / temperature | PASS | openai gpt-4.1 temp 0.2 max_tokens 250 |
 | Call ending | LLM-driven hangup enabled (hangup_after_LLMCall) | PASS | True |
 | Call ending | hangup on silence / max duration | PASS | silence 30 s, max 600 s |
 | Integration | webhook -> dashboard with correct secret | PASS | set |

@@ -48,3 +48,13 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
   - with fewer than 10 digits, say "Okay, go on.";
   - read the number back once all 10 digits are in.
 - Config audit after the fix: 53 checks, 52 PASS, 1 BLOCKED. A re-test call is needed.
+
+## Live call 2: execution 25f78afe, 13:18 IST, owner's web call. Result: FAIL, then fixed
+**Observed:** speech-to-text was correct ("nine one double zero triple zero two zero four"). The LLM (gpt-4.1-mini) expanded it to 9 digits, giving four zeros instead of five, and read the digits as numerals.
+
+**Fix (live at 13:20 IST, read back via the API):**
+- LLM gpt-4.1-mini → gpt-4.1.
+- Added a worked example in the prompt for double/triple counting.
+- A repeated number replaces the old one and is never appended.
+- Digits are read back as words.
+- Config audit: 53 checks, 52 PASS, 1 BLOCKED. A re-test call is needed.
