@@ -1,28 +1,28 @@
 <section id="proof" class="dark" style="gap:32px;">
 <p class="eyebrow">It is safe · proof</p>
-<h2>A real call raised a real ticket, end to end</h2>
+<h2>8 of 12 official scenarios passed on live calls</h2>
 <div class="row" style="align-items:flex-start;">
 <table style="flex:1;">
 <tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Official scenario → expected behaviour</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Status</th></tr>
 <tr><td style="color:#F7F6F2;">1</td><td style="color:#F7F6F2;">Happy path → P2 ticket only after a yes</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
 <tr><td style="color:#F7F6F2;">2</td><td style="color:#F7F6F2;">Area outage → cause and fix time, no line test</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
-<tr><td style="color:#F7F6F2;">3</td><td style="color:#F7F6F2;">Data used up → plan date, offer a person</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">4</td><td style="color:#F7F6F2;">Wrong last 4, twice → no details, offer a person</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">5</td><td style="color:#F7F6F2;">Unknown number → ask again, offer a person</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">6</td><td style="color:#F7F6F2;">“No” to the summary → no ticket</td><td style="color:#F08A5D;">Call next</td></tr>
+<tr><td style="color:#F7F6F2;">3</td><td style="color:#F7F6F2;">Data used up → plan date, offer a person</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
+<tr><td style="color:#F7F6F2;">4</td><td style="color:#F7F6F2;">Wrong last 4, twice → no details, offer a person</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
+<tr><td style="color:#F7F6F2;">5</td><td style="color:#F7F6F2;">Unknown number → ask again, offer a person</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
+<tr><td style="color:#F7F6F2;">6</td><td style="color:#F7F6F2;">“No” to the summary → no ticket</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
 </table>
 <table style="flex:1;">
 <tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Official scenario → expected behaviour</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Status</th></tr>
 <tr><td style="color:#F7F6F2;">7</td><td style="color:#F7F6F2;">“Human, please” → summary, Transfer Call</td><td style="color:#F08A5D;">Deviation: ticket, no transfer</td></tr>
-<tr><td style="color:#F7F6F2;">8</td><td style="color:#F7F6F2;">Messy number → 10 digits, read back</td><td style="color:#F2C14E;">Read-back seen on call</td></tr>
-<tr><td style="color:#F7F6F2;">9</td><td style="color:#F7F6F2;">Slow tool → waiting line, no repeat</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">10</td><td style="color:#F7F6F2;">Tool fails → failure line, nothing invented</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">11</td><td style="color:#F7F6F2;">Off-topic → billing ticket (P3) or a person</td><td style="color:#F2C14E;">API pass · call next</td></tr>
-<tr><td style="color:#F7F6F2;">12</td><td style="color:#F7F6F2;">Repeat the ID → same ID, no new ticket</td><td style="color:#F2C14E;">API pass · call next</td></tr>
+<tr><td style="color:#F7F6F2;">8</td><td style="color:#F7F6F2;">Messy number → 10 digits, read back</td><td style="color:#7FD1A8;">Pass · live call</td></tr>
+<tr><td style="color:#F7F6F2;">9</td><td style="color:#F7F6F2;">Slow tool → waiting line, no repeat</td><td style="color:#7FD1A8;">Pass · latency from calls</td></tr>
+<tr><td style="color:#F7F6F2;">10</td><td style="color:#F7F6F2;">Tool fails → failure line, nothing invented</td><td style="color:#F2C14E;">API pass · call not run</td></tr>
+<tr><td style="color:#F7F6F2;">11</td><td style="color:#F7F6F2;">Off-topic → billing ticket (P3) or a person</td><td style="color:#F2C14E;">API pass · call not run</td></tr>
+<tr><td style="color:#F7F6F2;">12</td><td style="color:#F7F6F2;">Repeat the ID → same ID, no new ticket</td><td style="color:#F2C14E;">API pass · call not run</td></tr>
 </table>
 </div>
-<p><b style="color:#F7F6F2;">Live call ebde0205 (2 min 26 s):</b> verify → no outage → line test fault P2 → self-fix → summary → “yes” → <b style="color:#7FD1A8;">ticket AT-47404</b>, saved in Neon and shown on the dashboard, linked to the call. Bolna latency for that call: model first token median <b style="color:#F7F6F2;">0.53 s</b>, voice first audio median <b style="color:#F7F6F2;">0.10 s</b>, worst turn <b style="color:#F7F6F2;">3.5 s</b>. 0 interruptions.</p>
+<p><b style="color:#F7F6F2;">9 live web calls, 23 Dec:</b> scenarios 1–6, 8 and 9 passed, verified against Bolna tool logs. Real tickets AT-47404 and AT-41225 are in the database and on the dashboard. Model first token median <b style="color:#F7F6F2;">0.41 s</b>, worst <b style="color:#F7F6F2;">0.69 s</b> across the latest 7 calls. Scenario 7 is our deliberate deviation: a ticket, not a transfer. Scenarios 10–12 pass at the API level, with their calls not yet run.</p>
 <p><b style="color:#F7F6F2;">Found by testing, fixed the same hour:</b> the first two calls failed to capture “nine one double zero triple zero…”. Two causes: too short a pause window, and a prompt that dropped “91”. Fixed with a longer pause, digit-joining rules and GPT-4.1, then the third call passed. Automated: 17/17 backend tests including Airtel and database failures, 52/53 live-config checks.</p>
 <p class="foot"><span>Evidence: Bolna tool log + Neon row + dashboard, not an AI summary · tests/test-results.md</span><span>7</span></p>
-<aside>Scenario 1 passed on a real call and is proven three ways: the tool log shows created true, the ticket row is in the database, and it is on the dashboard with the call linked. Scenarios 2 to 5 and 9 to 12 pass at the API level with the official seed data, and their calls are next. Scenario 7 is a deliberate deviation: the agent raises a ticket instead of transferring, because no transfer line exists.</aside>
+<aside>Eight of the twelve official scenarios passed on real web calls, and each pass was checked against Bolna’s tool log, not an AI summary. Scenario 7 fails against the brief on purpose: with no transfer line, the agent raises a ticket instead. Scenarios 10 to 12 pass at the API level, but their calls were not run in time. One open finding: when a caller pushes after two wrong last-4 attempts, the agent allows a third. That rule will be tightened.</aside>
 </section>

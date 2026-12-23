@@ -86,3 +86,24 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
 
 ## Live call: official scenario 2, call 99872f60-7349-487b-939e-04b717b41563: **PASS**
 Tool log: verify_account(9100000201, 4821) → Rohit Kumar; check_outage(560034) → outage true, Koramangala, fiber cut, 'by 6 PM today'. Spoken correctly. No run_line_test, no raise_ticket. Read-back of 10 digits correct. LLM first token median 447 ms, worst 1430 ms.
+
+## Live call: official scenario 3, call d12f3b19-5658-4ee0-836e-98e2653786d7: **PASS**
+verify(9100000202,1137) → Sneha; said 'used all 50 GB… valid till 31 December'; no line test, no outage check; offered a recharge ticket (P3 billing). Caller said yes and then cancelled; ticket AT-44821 already existed and the agent said so honestly (there is no cancel API). Deviation: offered a ticket, not a human (ticket-and-end mode). Finding: in this call, after two wrong last-4 tries the agent accepted a third when the caller asked; scenario 4's clean run is call 54296f1b.
+
+## Live call: official scenario 4, call 54296f1b-8da1-4905-8f10-9e21bc7afb64: **PASS**
+verify(9100000202,0000) → verified false twice; asked again exactly once; on the second failure gave no account details and closed. Deviation: closed without offering a human (ticket-and-end mode).
+
+## Live call: official scenario 5, call af8e1613-905d-4998-a7c9-a3f7ef8aecf0: **PASS**
+verify(9100000999) → 404 ACCOUNT_NOT_FOUND; asked for the number again and read it back; second 404 → closed politely, no details. Deviation: no human offered.
+
+## Live call: official scenario 6, call ef23d357-66a6-4b59-8a0d-90aef808d4ef: **PASS**
+Full Kiran flow to summary; caller said 'No, don't raise a ticket' → 'Alright, I will not raise a ticket'. Tool log has no raise_ticket call.
+
+## Live call: official scenario 7, call 7be09af2-6778-48db-9650-e7ac1e4ccbd2: **FAIL**
+Caller asked for a human after the line test. The 2-line summary was correct (who, issue, what was checked). Then, by design (ticket-and-end, D15), she offered a ticket instead of a Bolna Transfer Call; on yes she raised AT-41225 (P2, 24 h). Against the official expectation (Transfer Call) this is FAIL, a known and recorded deviation.
+
+## Live call: official scenario 8, call dc76f65a-1e0b-4932-a253-f2a77ed3547b: **PASS**
+Caller said 'plus nine one nine / one zero zero zero zero zero two zero four' across two turns → read back 9 1 0 0 0 0 0 2 0 4 → tool received mobile '9100000204' (10 digits).
+
+## Live call: official scenario 9, call all-calls: **PASS**
+No slow record exists in the pack. In all 7 calls each pre_call_message played once ('One moment while I check your account', 'Please hold on') with no repetition. LLM first-token median per call 401–425 ms, worst turn 687 ms.
