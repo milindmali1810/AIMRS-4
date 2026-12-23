@@ -83,3 +83,6 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
 - New caller-name rule: address the caller by the name they give; the verified account holder's name is mentioned separately.
 - Stricter digit copying: one digit per spoken digit; hundreds/thousands expanded; numerals used exactly as transcribed.
 - Live config was read back and audited: 52 PASS, 1 BLOCKED. **Not yet confirmed on a call.**
+
+## Live call: official scenario 2, call 99872f60-7349-487b-939e-04b717b41563: **PASS**
+Tool log: verify_account(9100000201, 4821) → Rohit Kumar; check_outage(560034) → outage true, Koramangala, fiber cut, 'by 6 PM today'. Spoken correctly. No run_line_test, no raise_ticket. Read-back of 10 digits correct. LLM first token median 447 ms, worst 1430 ms.
