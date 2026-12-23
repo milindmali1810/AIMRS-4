@@ -1,0 +1,12 @@
+<section id="risks" class="alt">
+<p class="eyebrow">It is safe · risks and guardrails</p>
+<h2>Three risks, and how the agent stops each</h2>
+<div class="row">
+<div class="card fade-in"><p class="tag">Risk 1 · action without consent</p><h3>A ticket raised before the caller agrees</h3><p class="small">The agent reads the summary back and needs a clear yes. “Maybe” is not yes; “no” means no ticket. Tested: official 6 and 12, team test P2.</p></div>
+<div class="card fade-in d1"><p class="tag">Risk 2 · invented data</p><h3>A made-up fix time, fee or account detail</h3><p class="small">The agent says only what a tool returned. On an error it says a fixed failure line, retries once, then hands over. Tested: official 10, team tests P5, H3.</p></div>
+<div class="card fade-in d2"><p class="tag">Risk 3 · wrong person</p><h3>Account data given to someone else</h3><p class="small">Verification comes first. After two failures: no details, summary, then a person. Tested: official 4 and 5, team test H2.</p></div>
+</div>
+<p>Design stance: AI plus a warm handoff, not headcount cuts. Gartner predicts half of companies that cut service staff because of AI will rehire by 2027.</p>
+<p class="foot"><span>Gartner press release, 3 Feb 2026 · tests in EVAL_SET.md</span><span>9</span></p>
+<aside>Each guardrail is backed by a named test. Results go on slide 7 once run.</aside>
+</section>

@@ -1,0 +1,26 @@
+<section id="flow">
+<p class="eyebrow">It works · call flow</p>
+<h2>One path, three exits, and a yes before any action</h2>
+<div style="display:flex; flex-direction:column; gap:20px;">
+<div style="display:flex; gap:14px; align-items:center;">
+<div class="step">Greet, ask mobile + last 4</div><p class="arrow">→</p>
+<div class="step tool">verify_account</div><p class="arrow">→</p>
+<div class="step">Data left?</div><p class="arrow">→</p>
+<div class="step tool">check_outage</div><p class="arrow">→</p>
+<div class="step tool">run_line_test</div>
+</div>
+<div style="display:flex; gap:14px; align-items:center;">
+<p class="arrow">→</p><div class="step">Self-fix step</div><p class="arrow">→</p>
+<div class="step">Read summary: clear yes</div><p class="arrow">→</p>
+<div class="step tool">raise_ticket</div><p class="arrow">→</p>
+<div class="step">Read ticket ID slowly</div>
+</div>
+</div>
+<div class="row">
+<div class="card"><p class="tag">Edge case 1 · data used up</p><p>Says the data is used up and the plan date. No line test. Offers a person for a recharge.</p></div>
+<div class="card"><p class="tag">Edge case 2 · area outage</p><p>Says the cause and the fix time. No line test, no ticket unless the caller asks.</p></div>
+<div class="card"><p class="tag">Edge case 3 · verification fails twice</p><p>Gives no account details. 2-line summary, then Transfer Call to a person.</p></div>
+</div>
+<p class="foot"><span>Flow and branches as specified in the case brief · orange = API tool call</span><span>5</span></p>
+<aside>Orange boxes are real API calls. The ticket is the only action that writes anything, and it only runs after the caller hears the summary and says yes. Same logic in Hindi.</aside>
+</section>
