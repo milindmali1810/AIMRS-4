@@ -12,7 +12,7 @@ Caller intent → tools (real Mesa sandbox) → Vercel proxy → Neon → dashbo
 | Neon outage: caller still gets the real ticket, and it is recovered later | **PASS** | E17: signed record, reconcile inserted the ticket once, forged record rejected, Airtel not called again |
 | Webhook call record linked to ticket by spoken ID | **PASS** | Synthetic payload against the test DB; visible in /calls and on the detail page |
 | Deployed production suite | **PASS** | 24/24, 13:01:13 IST |
-| **Real voice call → ticket → dashboard (production)** | **NOT RUN** | No call has been made. Bolna executions today: 0. |
+| **Real voice call → ticket → dashboard (production)** | **PASS** | Call ebde0205 at 13:21 IST created AT-47404 (Bolna tool log shows created:true). Stored in Neon, linked to the call by webhook, shown on the live dashboard. See test-results.md. |
 
 ## What has NOT been proven
 - That the LLM follows the prompt in speech: consent, reading the ID back, normalisation, language switching, interruptions, silence and tone. Only real calls can show this.

@@ -58,3 +58,22 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
 - A repeated number replaces the old one and is never appended.
 - Digits are read back as words.
 - Config audit: 53 checks, 52 PASS, 1 BLOCKED. A re-test call is needed.
+
+## Live call 3: execution ebde0205, 13:21 IST, owner's web call. Official O01 voice: **PASS**
+**Flow:** verify (Kiran Rao) → no outage (Powai) → line test ONT_LOS P2 → self-fix offered → caller tried it → summary read back → clear yes → raise_ticket → "A. T. 4. 7. 4. 0. 4 … within 24 hours" → agent ended the call.
+
+**Evidence (none of it relies on an LLM summary):**
+- **Bolna tool log** (`GET /executions/{id}/log`):
+  - verify_account(9100000204, 3388) → verified true
+  - check_outage(400076) → outage false
+  - run_line_test → fault, P2
+  - raise_ticket(no_internet, P2) → `created: true`, `AT-47404`, "within 24 hours"
+- **Neon production:**
+  - AT-47404 row stored: is_test false, P2, "within 24 hours", created true, API latency 305 ms.
+  - Linked to call_session `ebde0205`, which the webhook delivered. 3 call_sessions are stored.
+- **Live dashboard (13:24):**
+  - AT-47404 is listed with no TEST badge and the mobile masked.
+  - The detail page shows `created: true`, the SLA and the call reference.
+  - /calls links the call to the ticket, and the overview's total tickets = 1 (the TEST record is excluded).
+
+**End-to-end real call → Airtel API → Neon → dashboard:** **PASS**.
