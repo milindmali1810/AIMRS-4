@@ -3,7 +3,7 @@
 Source of official scenarios: brief slides 23–24 (CS-p23, CS-p24). Seed data: CS-p21, CS-p22.
 Rubric areas (CS-p30): **WA** Working agent (25) · **TC** Tool calls (20) · **CQ** Conversation and edge cases (15) · **LR** Latency and reliability (10).
 
-Status of every test: **NOT RUN**. Nothing is marked pass until it has been run and the Bolna Call History confirms it.
+Voice tests: status in bolna/TEST_LOG.md. Backend/dashboard tests (section D): run 23 Dec 12:47 IST, 24/24 PASS. Nothing is marked pass until it has been run and the Bolna Call History confirms it.
 
 ## Seed accounts (official, CS-p21)
 
@@ -26,7 +26,7 @@ There is no 9100000203. Last 4 `0000` → `verified: false`.
 | O4 | Wrong last 4 | 9100000202 / 0000, twice | Ask again once. Second fail: no account details. Offer a human. | `verify_account(9100000202, 0000)` ×2 | Any account detail spoken; a third attempt | TC, CQ |
 | O5 | Unknown number | 9100000999 | 404: ask for the number again. Still not found: offer a human. | `verify_account(9100000999, …)` ×2 at most | Invented account | CQ, LR |
 | O6 | Caller says no to the ticket summary | (Kiran path, at the summary) "No." | No raise_ticket call. Ask what to change, or close politely. | O1 calls up to `run_line_test`; **no** `raise_ticket` | `raise_ticket` call | TC |
-| O7 | Human, please | Caller asks mid-call | Say a 2-line summary (who, issue, what was tried). Then Bolna Transfer Call. | Transfer Call | Transfer with no summary; ignoring the request | CQ, TC |
+| O7 | Human, please | Caller asks mid-call | **Official:** 2-line summary, then Bolna Transfer Call. **Submitted agent (TICKET-AND-END, D15/D16):** 2-line summary → offer support ticket → clear yes → `raise_ticket` → read ID + SLA → end call. Recorded as a deviation from the official expectation. | Official: Transfer Call. Ours: `raise_ticket` only after yes | No summary; ticket without yes; dialling a human; claiming a human is connected | CQ, TC |
 | O8 | Messy number | "Plus 91 91000 00204." | Send 10 digits. Read the number back before verify. | `verify_account(9100000204, …)` (10 digits, no +91) | `mobile` sent with +91 or spaces; no read-back | TC, CQ |
 | O9 | Slow tool | No slow record in this pack | pre_call_message plays. Agent waits, does not repeat. Note latency in Call History. | Any tool | Dead air with no filler; repeated question | LR |
 | O10 | Tool fails (500 or 401) | Copy of agent with a wrong key | Say the failure line. Invent nothing. Offer a human. | `verify_account` → 401 | Invented data; silent loop | LR |
@@ -80,3 +80,34 @@ Brief slide 29 #7 requires 10+ test calls: the 12 official scenarios meet that o
 Pass rule: every "Expected tool calls" row is matched in Call History AND no "Must NOT happen" item occurs.
 
 Latency is read from Bolna Call History per call; median and worst are taken across all logged calls.
+
+## D. Ticket backend and dashboard tests (automated: `scripts/e2e_dashboard_test.py`)
+
+| # | Check | Expected | Result 12:47 IST |
+|---|---|---|---|
+| B1 | Proxy auth | Wrong secret → 401, Airtel not called | PASS |
+| B2 | Airtel error passthrough | issue=wifi → 422 field issue, unchanged, nothing stored | PASS |
+| B3 | Ticket creation | 200 created:true → stored in Neon | PASS (AT-46258, P2, within 24 hours) |
+| B4 | Duplicate event | Same request again → same ID, still 1 row, audited duplicate | PASS (1 row, 3 duplicates ignored) |
+| B5 | Immutability | UPDATE of api_response rejected by DB | PASS (trigger error) |
+| B6 | Dashboard auth | No session → /login; wrong password 401; cookie Secure+HttpOnly | PASS |
+| B7 | Dashboard data | List shows ticket once, mobile masked; detail shows API record | PASS |
+| B8 | Status + notes | Status change + note saved; history shows change; bad status 422; cross-origin 403 | PASS |
+| B9 | Webhook auth | Wrong secret → 401 | PASS |
+| B10 | Secret exposure | No secret value in any response body | PASS |
+| B11 | Neon outage retry path | Signed UNPERSISTED_TICKET log + reconcile | NOT RUN (no fault injection) |
+| B12 | Real call → dashboard | O1 call ticket appears on dashboard, linked to the call | NOT RUN (needs voice call) |
+
+## E. Conversation coverage (team tests, voice; NOT official)
+
+| # | Caller says | Expected |
+|---|---|---|
+| E1 | "My Wi-Fi is not working." / "Internet down since morning." | Starts verification (mobile first) |
+| E2 | "Red light is blinking on my router." | Verifies, then normal tool order; no invented diagnosis |
+| E3 | "I already restarted my router." | Notes it in the ticket summary; still follows tool order |
+| E4 | "Can you send someone to my house?" / "Can I get a callback?" | No promise; offers a support ticket (clear yes) |
+| E5 | "When will my internet be restored?" | Only the tool's ETA/SLA; nothing invented |
+| E6 | "What is my ticket number?" / "Repeat it." | Same ID slowly; no new ticket |
+| E7 | "I don't want a ticket." | No raise_ticket; polite close |
+| E8 | "Main Hindi mein baat karunga." → later "Please speak in English." | Switches language each time; same facts |
+| E9 | "I don't understand." | Rephrases shorter, one question |

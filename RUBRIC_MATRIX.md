@@ -29,3 +29,12 @@
 | No line for failed or slow tool | `pre_call_message` on all 4 tools; fixed failure line. Tests 9, 10. |
 | Business numbers with no source | Every number cited or labelled "estimate". |
 | Demo link does not open | Test link in private window before submit (CS-p31). |
+
+## Handoff mode conflict and grading impact (DECISION_LOG D15–D16)
+
+| Item | Official brief | Submitted agent | Impact |
+|---|---|---|---|
+| O7 "Human, please" (CS-p24) | 2-line summary, then **Bolna Transfer Call** | 2-line summary, offer a support ticket (clear yes), raise it, read ID, end call. No transfer. | **Likely marked as not matching expected behaviour.** Do not claim O7 passes the official expectation. |
+| O3 / O4 / O5 / O10 "offer a human" | Offer a human | O3: offer recharge billing ticket. O4/O5: close without ticket (unverified). O10: failure line, no ticket, end. | Possible partial deductions on CQ (15). |
+| Tool calls (20) | 4 API tools | Same 4 tools, same names/params; raise_ticket via a pass-through proxy that returns the Airtel response unchanged | None expected; Call History shows identical params and response. |
+| Latency (10) | — | Proxy adds a hop: measured 603–635 ms round trip from client (Airtel direct ~0.15–0.38 s, API_SPEC). | Small. |

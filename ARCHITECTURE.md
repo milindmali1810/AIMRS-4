@@ -1,56 +1,54 @@
-# ARCHITECTURE: Airtel Internet Support Voice Agent
+# ARCHITECTURE: Airtel Internet Support Voice Agent + Ticket Desk
 
-Reviewed by: Chief Solution Architect (design) · QA (validation plan in EVAL_SET.md)
+Mode of the submitted agent: **TICKET-AND-END** (DECISION_LOG D15–D16). Exam-compliance Transfer Call mode is documented but not active.
 
 ## Components
 ```
-Caller (web call / phone)
-   │  audio
+Caller (Bolna web call / phone)
+   │ audio
    ▼
-Bolna agent ── STT ─► LLM (system prompt, EN + HI) ─► TTS ──► Caller
-                       │
-                       ├─ custom_task tools (HTTPS, Bearer class key) ─► Mesa Sandbox API /v1/telecom
-                       │     verify_account  GET  /accounts
-                       │     check_outage    GET  /outages
-                       │     run_line_test   POST /line-test
-                       │     raise_ticket    POST /tickets
-                       │
-                       └─ Bolna built-in Transfer Call ─► human agent destination
+Bolna agent bf790f18… ── STT ─► LLM (gpt-4.1-mini, EN+HI prompt) ─► TTS ─► Caller
+   │
+   ├─ verify_account  GET  ┐
+   ├─ check_outage    GET  ├─► Mesa sandbox Airtel API /v1/telecom  (Bearer Mesa key, stored in Bolna)
+   ├─ run_line_test   POST ┘
+   │
+   ├─ raise_ticket    POST ─► Vercel  /api/tools/raise_ticket  (Bearer TOOL_PROXY_SECRET)
+   │                              │ forwards body unchanged (Bearer MESA_KEY, server-side env)
+   │                              ▼
+   │                         Mesa POST /v1/telecom/tickets ── response returned to Bolna unchanged
+   │                              │ only if HTTP 200 and created:true
+   │                              ▼
+   │                         Neon Postgres: customers, tickets (immutable api_request/api_response),
+   │                         ticket_status_history, audit_events   [UNIQUE ticket_id, retry ×3,
+   │                         signed UNPERSISTED_TICKET log + /api/reconcile if Neon is down]
+   │
+   └─ call-status webhook ─► Vercel /api/webhooks/bolna?token=… ─► call_sessions (idempotent on execution id)
+                                                                    └─ link ticket ↔ call if ID is in transcript
+
+Support head (browser) ─► Vercel Next.js dashboard (login, overview, tickets, detail, calls, settings)
+                          HMAC session cookie, role support_head, all data server-rendered from Neon
 ```
-No custom backend: the brief gives a ready-made API and Bolna calls it directly (DECISION_LOG D1).
+
+## Why the proxy (not a webhook)
+Bolna's docs (agent webhook, Get Execution, custom functions, read 23 Dec 2026) show no tool-call results in the webhook/execution payload. A transcript or LLM summary is not proof that a ticket exists. The only trustworthy record is the Airtel response itself, so the backend captures it at the moment it is returned. The proxy keeps the tool name, parameters and Airtel request/response identical, so Call History shows the same data.
 
 ## Call flow (CS-p4)
-Greet → collect mobile + last 4 → `verify_account` → data left? → `check_outage(pincode)` → `run_line_test(mobile)` → self-fix → read summary, clear yes → `raise_ticket` → read ID character by character.
+Greet → mobile (normalise, read back) + last 4 → `verify_account` → data left? → `check_outage(pincode)` → `run_line_test(mobile)` → self-fix → summary + clear yes → `raise_ticket` → read ID character by character + SLA → end call.
 
-Branches: verified:false (retry once, then offer human) · data 0 (say data + plan date, offer human) · outage (cause + ETA, stop) · fault (self-fix, then ticket with `recommended_priority`).
-
-## Human handoff (DECISION_LOG D5)
-**Documented mechanism:** Bolna built-in **Transfer Call**, "not an API tool" (CS-p4, CS-p7). The Airtel pack has **no backend handoff endpoint** (CS-p7 lists exactly 4 API tools). We do not invent one.
-
-Triggers (CS-p3, CS-p7): caller asks for a human · verification fails twice · a tool fails twice · the agent cannot help.
-
-Sequence:
-1. Stop troubleshooting.
-2. Say a 2-line summary: who, issue, what was tried (CS-p4, CS-p24 #7).
-3. Invoke Transfer Call (its pre-tool message plays: "Connecting you to a member of our team now.").
-4. Say nothing more. The agent never claims "you are now connected": Bolna performs the transfer, and the agent gets no confirmation of a human answering.
-
-Transfer Call config needs a destination (phone number in international format or SIP URI), per Bolna docs (https://www.bolna.ai/docs/tool-calling/transfer-calls). It is entered directly in the Bolna dashboard and never stored in this repo.
-
-Optional, not required by the brief: Bolna's Transfer Call supports a fire-and-forget pre-call webhook carrying `%(summary)s` and `%(reason)s`. The brief names no receiving endpoint, so it stays off.
+Branches: verified:false (retry once, then close without ticket) · 404 (ask again once, then close) · data 0 (data + plan date, offer recharge billing ticket) · outage (cause + ETA, end) · fault (self-fix, then ticket with `recommended_priority`) · human request (2-line summary → offer ticket → clear yes → raise → read ID → end; never dials) · tool fails twice (failure line, no ticket claimed, end).
 
 ## Failure handling
-| Event | Agent behaviour |
+| Event | Behaviour |
 |---|---|
-| 401 / tool error | Failure line: "Sorry, I can't reach our system right now." Retry once; second failure → handoff |
-| 404 ACCOUNT_NOT_FOUND | Ask for the number again; second miss → offer human |
-| 422 BAD_REQUEST | Ask again for the named `field` |
-| Slow tool | `pre_call_message` plays; agent waits, does not repeat |
+| Airtel 4xx/5xx on raise_ticket | Proxy returns it unchanged; nothing stored; agent says the ticket could not be created |
+| Airtel unreachable | Proxy returns 502 with a sayable message; nothing stored |
+| Neon down after created:true | 3 retries; then signed log record; `/api/reconcile` replays it later. Airtel never re-called |
+| Duplicate tool call / repeated event | `ON CONFLICT (ticket_id) DO NOTHING`, audited as duplicate |
+| Webhook replay | Upsert on `bolna_execution_id` |
 
 ## Security
-- Class key lives only in Bolna tool JSON. Repo copies use `Bearer PASTE_KEY`.
-- Bolna API key goes only in the submission form.
-- The brief PDF (prints the class key) is gitignored.
+Mesa key: Vercel env (proxy) + Bolna tool config (3 read tools). Bolna key, Neon URL, session/proxy/webhook secrets: local `.env` (git-ignored) and Vercel encrypted env only. Nothing secret in browser code or `NEXT_PUBLIC_*`. Parameterised SQL (Neon tagged templates / `$n` params). Mobile masked in lists. Security headers + `no-store`.
 
-## Known platform risk
-Bolna docs describe Transfer Call for live phone calls; behaviour on **web / browser calls is not documented**. To be confirmed in testing (EVAL_SET H1). If it does not fire on web calls, the agent still delivers the summary and handoff line, and the limit is disclosed.
+## Exam-compliance mode (not active)
+Bolna Transfer Call per CS-p4/p7: add the Transfer Call tool (bolna/SETUP.md §5) with a destination number, and swap the prompt's HUMAN REQUEST block for the 2-line summary + transfer_call wording. Needs a destination the user has not supplied.

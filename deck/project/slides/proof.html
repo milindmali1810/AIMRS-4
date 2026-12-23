@@ -1,27 +1,28 @@
-<section id="proof" class="dark">
+<section id="proof" class="dark" style="gap:32px;">
 <p class="eyebrow">It is safe · proof</p>
-<h2>12 official test calls, logged from Call History</h2>
+<h2>12 official test scenarios — awaiting execution</h2>
 <div class="row" style="align-items:flex-start;">
 <table style="flex:1;">
-<tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Scenario</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Result</th></tr>
-<tr><td style="color:#F7F6F2;">1</td><td style="color:#F7F6F2;">Happy path: fault → P2 ticket</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">2</td><td style="color:#F7F6F2;">Area outage</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">3</td><td style="color:#F7F6F2;">Data used up</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">4</td><td style="color:#F7F6F2;">Wrong last 4, twice</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">5</td><td style="color:#F7F6F2;">Unknown number</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">6</td><td style="color:#F7F6F2;">“No” to the ticket summary</td><td style="color:#F08A5D;">[not run yet]</td></tr>
+<tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Official scenario → expected behaviour</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Status</th></tr>
+<tr><td style="color:#F7F6F2;">1</td><td style="color:#F7F6F2;">Happy path → P2 ticket only after a yes</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">2</td><td style="color:#F7F6F2;">Area outage → cause and fix time, no line test</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">3</td><td style="color:#F7F6F2;">Data used up → plan date, offer a person</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">4</td><td style="color:#F7F6F2;">Wrong last 4, twice → no details, offer a person</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">5</td><td style="color:#F7F6F2;">Unknown number → ask again, offer a person</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">6</td><td style="color:#F7F6F2;">“No” to the summary → no ticket</td><td style="color:#F08A5D;">Not run</td></tr>
 </table>
 <table style="flex:1;">
-<tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Scenario</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Result</th></tr>
-<tr><td style="color:#F7F6F2;">7</td><td style="color:#F7F6F2;">“Human, please”</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">8</td><td style="color:#F7F6F2;">Messy number (+91…)</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">9</td><td style="color:#F7F6F2;">Slow tool</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">10</td><td style="color:#F7F6F2;">Tool fails (wrong key)</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">11</td><td style="color:#F7F6F2;">Off-topic: change my plan</td><td style="color:#F08A5D;">[not run yet]</td></tr>
-<tr><td style="color:#F7F6F2;">12</td><td style="color:#F7F6F2;">Repeat the ticket ID</td><td style="color:#F08A5D;">[not run yet]</td></tr>
+<tr><th style="color:#C9D3E3; border-color:#C9D3E3;">#</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Official scenario → expected behaviour</th><th style="color:#C9D3E3; border-color:#C9D3E3;">Status</th></tr>
+<tr><td style="color:#F7F6F2;">7</td><td style="color:#F7F6F2;">“Human, please” → summary, Transfer Call</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">8</td><td style="color:#F7F6F2;">Messy number → 10 digits, read back</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">9</td><td style="color:#F7F6F2;">Slow tool → waiting line, no repeat</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">10</td><td style="color:#F7F6F2;">Tool fails → failure line, nothing invented</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">11</td><td style="color:#F7F6F2;">Off-topic → billing ticket (P3) or a person</td><td style="color:#F08A5D;">Not run</td></tr>
+<tr><td style="color:#F7F6F2;">12</td><td style="color:#F7F6F2;">Repeat the ID → same ID, no new ticket</td><td style="color:#F08A5D;">Not run</td></tr>
 </table>
 </div>
-<p>Latency per turn: median <span style="color:#F08A5D; font-weight:600;">[__ s]</span> · worst <span style="color:#F08A5D; font-weight:600;">[__ s]</span>. Plus 11 team-designed tests (Hindi, “maybe”, handoff) in EVAL_SET.md.</p>
-<p class="foot"><span>Pass = expected tool calls seen in Call History and no forbidden action · TEST_LOG.md</span><span>7</span></p>
-<aside>Every result here comes from a real call. Nothing is marked pass until it is run and checked in Call History.</aside>
+<p>Latency per turn: median <span style="color:#F08A5D; font-weight:600;">[__ s]</span> · worst <span style="color:#F08A5D; font-weight:600;">[__ s]</span>, from Call History once the calls are run.</p>
+<p><b style="color:#F7F6F2;">Supplementary, separate:</b> 11 team-designed tests, 7 behaviour (P1–P7) and 4 handoff (H1–H4). They add to the 12 official scenarios and replace none of them.</p>
+<p class="foot"><span>Pass = expected tool calls seen in Call History and no forbidden action · EVAL_SET.md · TEST_LOG.md</span><span>7</span></p>
+<aside>All 12 official scenarios from the brief are mandatory and each is scored on its own. None has been run yet, so every status says Not run. This slide gets real Call History evidence after testing.</aside>
 </section>

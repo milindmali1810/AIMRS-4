@@ -40,3 +40,13 @@ Order matters: **the eval set and pitch deck go in BEFORE testing (window 11:20�
 | One-pager folder (prompt, tool JSON, test log) | repo `bolna/` folder | READY except test log results |
 | Claude history link | your Claude conversation share link | TO DO (you) |
 | Explainer video link (if asked) | per guidelines (1) copy | TO DO |
+
+## Update 12:50 IST
+| Item | Value | State |
+|---|---|---|
+| Bolna agent ID | bf790f18-bdb0-4187-8de2-1193c218daf1 | READY (configured via API, verified) |
+| Handoff | TICKET-AND-END (D15); O7 deviation disclosed (D16) | DONE |
+| Dashboard | https://aimrs4-support-dashboard.vercel.app | LIVE, 24/24 backend tests PASS |
+| Web-call link | Copy from Bolna agent page → test in a private window | TO DO (you) |
+| Voice tests O1–O12 | bolna/TEST_LOG.md | TO DO (you, before 13:30) |
+| Recording (60 s) | Screen-record one full O1 call | TO DO (you) |

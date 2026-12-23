@@ -15,7 +15,7 @@ Source: CS-p5 to p22. Live probe run 2026-12-23 ~11:00 IST (server time 10:59:33
 | verify_account | GET `/telecom/accounts` | `mobile`, `account_last4` | 201/4821 ✔ verified · 202/1137 ✔ data 0/50 · 204/3388 ✔ · 202/0000 → 200 `verified:false` · 999 → 404 ACCOUNT_NOT_FOUND |
 | check_outage | GET `/telecom/outages` | `pincode` (6 digits) | 560034 → outage true, "by 6 PM today" · 400076 → outage false · 5600 → 422 field pincode |
 | run_line_test | POST `/telecom/line-test` | `mobile` | 204 → fault ONT_LOS, self_fix, P2 · 201 → ok |
-| raise_ticket | POST `/telecom/tickets` | `mobile`, `issue` (no_internet·slow_speed·no_signal·billing·other), `priority` (P1·P2·P3; API default P3), `summary` | NOT YET PROBED (Phase 3). Doc: returns `ticket_id` (e.g. AT-42224, depends on summary), `sla`, spelled-out `message` |
+| raise_ticket | POST `/telecom/tickets` | `mobile`, `issue` (no_internet·slow_speed·no_signal·billing·other), `priority` (P1·P2·P3; API default P3), `summary` | VERIFIED 12:47 via proxy: 9100000204/no_internet/P2 → 200 created:true, AT-46258, 'within 24 hours'; issue=wifi → 422 field issue. Same body → same ticket_id (deterministic) |
 | Transfer Call | Bolna built-in | — | Not an API tool (CS-p4, p7). See "Handoff" below |
 
 ## Fields seen (verify_account 200)
@@ -38,3 +38,12 @@ SLA: P1 4 h · P2 24 h · P3 48 h.
 - **Mesa API: no handoff endpoint.** CS-p7 lists exactly 4 API tools; the handoff is "Bolna Transfer Call (not an API tool)" (CS-p4). Nothing to call on the Mesa API.
 - **Bolna Transfer Call** (https://www.bolna.ai/docs/tool-calling/transfer-calls, read 23 Dec 2026): config = description (when to trigger), transfer destination (international phone number or `sip:` URI), pre-tool message (per language), optional pre-call webhook (fire-and-forget; fields `%(reason)s`, `%(summary)s`, `%(call_transfer_number)s`, `%(call_sid)s`). Failure behaviour (SIP trunk): if the target is busy, doesn't answer or rejects, the call ends. Web-call support: not stated.
 - No confirmation of "human answered" is returned to the agent → the agent must not claim connection.
+
+## Our backend (DECISION_LOG D17)
+| Route | Auth | Purpose |
+|---|---|---|
+| POST `/api/tools/raise_ticket` | `Authorization: Bearer TOOL_PROXY_SECRET` | Bolna raise_ticket target. Forwards `{mobile, issue, priority, summary}` unchanged to Mesa; returns Mesa status + body unchanged; stores only `created:true` |
+| POST `/api/webhooks/bolna?token=…` | BOLNA_WEBHOOK_SECRET | Bolna call-status events → call_sessions |
+| POST `/api/tickets/{id}/status`, `/notes` | support_head session + same origin | Dashboard actions (audited) |
+| POST `/api/reconcile` | support_head session + HMAC-signed record | Replay a ticket that could not be stored |
+| GET `/api/health` | none | DB reachability |

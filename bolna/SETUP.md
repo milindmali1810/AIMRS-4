@@ -1,6 +1,6 @@
-# Bolna setup steps (do these yourself, in order)
+# Bolna setup steps
 
-Nothing here is done yet. Do it only once the deck and eval set are submitted.
+Status 12:50 IST: steps 1–4 and 6 DONE via the Bolna API (DECISION_LOG D8–D11, D17). raise_ticket now targets the dashboard proxy with `Bearer <TOOL_PROXY_SECRET>`. Step 5 (Transfer Call) is the documented exam-compliance mode, NOT active (D15/D16). Step 8 done: copy 680ba590-….
 
 1. platform.bolna.ai → Agent Studio → new agent, name `Airtel Internet Support`.
 2. **Agent tab:** paste the welcome message and the prompt from `system_prompt.md`. Save.
