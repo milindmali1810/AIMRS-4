@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Official brief PDFs: the Airtel brief prints the class API key
+*.pdf
+
+# Personal prep notes (not deliverables)
+AI_MRS_Playbook.md
+AI_MRS_Templates.md
+agent/
+
+# Claude / local tooling
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
