@@ -3,9 +3,9 @@
 <h2>Bolna voice stack, four API tools, one handoff</h2>
 <table>
 <tr><th style="width:420px;">Layer</th><th>What we use, and why it matters</th></tr>
-<tr><td>Speech-to-text</td><td><span class="placeholder">[STT model]</span>: understands English, Hindi and mixed speech</td></tr>
-<tr><td>LLM</td><td><span class="placeholder">[LLM model]</span>: verify first, fixed order, a clear yes before any action</td></tr>
-<tr><td>Text-to-speech</td><td><span class="placeholder">[TTS voice]</span>: reads ticket IDs one character at a time</td></tr>
+<tr><td>Speech-to-text</td><td>Deepgram Nova-3 (English) and Bolna Syl (Hindi): understands English, Hindi and mixed speech</td></tr>
+<tr><td>LLM</td><td>OpenAI GPT-4.1, temperature 0.2: verify first, fixed order, a clear yes before any action</td></tr>
+<tr><td>Text-to-speech</td><td>ElevenLabs Turbo v2.5, voice “Tripti”: reads ticket IDs one character at a time</td></tr>
 <tr><td>Tools → Mesa API</td><td>verify_account · check_outage · run_line_test · raise_ticket</td></tr>
 <tr><td>Waits and errors</td><td>A waiting line on every tool; one retry, then a person</td></tr>
 <tr><td>Handoff</td><td>Bolna Transfer Call, after a 2-line summary; never claims a person joined</td></tr>

@@ -77,3 +77,9 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
   - /calls links the call to the ticket, and the overview's total tickets = 1 (the TEST record is excluded).
 
 **End-to-end real call → Airtel API → Neon → dashboard:** **PASS**.
+
+## Agent update at 13:27 IST (owner request after call 3)
+- The assistant now introduces herself as Riya, in both the English and Hindi greetings.
+- New caller-name rule: address the caller by the name they give; the verified account holder's name is mentioned separately.
+- Stricter digit copying: one digit per spoken digit; hundreds/thousands expanded; numerals used exactly as transcribed.
+- Live config was read back and audited: 52 PASS, 1 BLOCKED. **Not yet confirmed on a call.**

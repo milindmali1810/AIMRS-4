@@ -1,14 +1,14 @@
 # Bolna configuration audit
 
-Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 13:20:30 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
+Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 13:26:54 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
 
 | Area | Check | Result | Actual |
 |---|---|---|---|
 | Identity | Agent ID | PASS | bf790f18-bdb0-4187-8de2-1193c218daf1 |
 | Identity | Agent name | PASS | Airtel Internet Support |
-| Prompt | English system prompt == bolna/system_prompt.md | PASS | 7050 chars |
+| Prompt | English system prompt == bolna/system_prompt.md | PASS | 7874 chars |
 | Prompt | Hindi-track system prompt == repo prompt | PASS |  |
-| Prompt | Welcome message (English) == user's opening script | PASS | Hello! Thank you for calling Airtel Internet Support. I'm yo |
+| Prompt | Welcome message (English) == user's opening script | PASS | Hello! Thank you for calling Airtel Internet Support. I'm Ri |
 | Prompt | Hindi welcome == user's Hindi opening | PASS |  |
 | Prompt rules (presence only, not behaviour) | consent rule (clear yes, maybe != yes) | PASS |  |
 | Prompt rules (presence only, not behaviour) | read ticket ID one character at a time | PASS |  |
