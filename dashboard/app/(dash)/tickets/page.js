@@ -14,7 +14,7 @@ export default async function Tickets({ searchParams }) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(q.date || "")) add("(t.created_at AT TIME ZONE 'Asia/Kolkata')::date = ?::date", q.date);
   if (/^\d{2,10}$/.test(q.customer || "")) add("t.mobile LIKE ?", `%${q.customer}`);
   const rows = await query(
-    `SELECT t.ticket_id, t.source, t.mobile, c.name, t.issue, t.priority, t.sla, t.created_at, t.status, t.summary,
+    `SELECT t.ticket_id, t.source, t.is_test, t.mobile, c.name, t.issue, t.priority, t.sla, t.created_at, t.status, t.summary,
             cs.bolna_execution_id AS call_ref
        FROM tickets t LEFT JOIN customers c ON c.id = t.customer_id LEFT JOIN call_sessions cs ON cs.id = t.call_session_id
       ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY t.created_at DESC LIMIT 300`, params);
@@ -33,7 +33,7 @@ export default async function Tickets({ searchParams }) {
     <div className="card" style={{ padding: 0, overflow: "auto" }}><table>
       <thead><tr><th>Ticket</th><th>Customer</th><th>Mobile</th><th>Issue</th><th>Priority</th><th>SLA</th><th>Created (IST)</th><th>Status</th><th>Call ref</th><th>Summary</th></tr></thead>
       <tbody>{rows.map((t) => (<tr key={t.ticket_id}>
-        <td><Link className="mono" href={`/tickets/${encodeURIComponent(t.ticket_id)}`}>{t.ticket_id}</Link>{t.source === "demo" && <> <span className="pill demo">DEMO</span></>}</td>
+        <td><Link className="mono" href={`/tickets/${encodeURIComponent(t.ticket_id)}`}>{t.ticket_id}</Link>{t.source === "demo" && <> <span className="pill demo">DEMO</span></>}{t.is_test && <> <span className="pill demo">TEST</span></>}</td>
         <td>{t.name || "—"}</td><td className="mono">{maskMobile(t.mobile)}</td><td>{ISSUE_LABEL[t.issue]}</td>
         <td><span className={`pill p-${t.priority}`}>{t.priority}</span></td><td>{t.sla || "—"}</td><td>{fmtIST(t.created_at)}</td>
         <td><span className={`pill s-${t.status}`}>{STATUS_LABEL[t.status]}</span></td>

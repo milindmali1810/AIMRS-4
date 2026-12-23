@@ -29,7 +29,7 @@ c, t, h, ms = call("/api/health"); chk("health: 200 and database reachable", c =
 c, t, h, ms = call("/"); chk("no session: dashboard redirects to /login", c in (302, 307) and "/login" in (h.get("Location") or h.get("location") or ""), str(c))
 c, t, h, ms = call("/api/tickets/AT-1/status", "POST", {"status": "resolved"}); chk("no session: status API returns 401", c == 401, str(c))
 c, t, h, ms = call("/api/tools/raise_ticket", "POST", {"mobile": "9100000204"}, {"Authorization": "Bearer wrong"}); chk("proxy: wrong shared secret returns 401", c == 401, str(c))
-P = {"Authorization": "Bearer " + env["TOOL_PROXY_SECRET"]}
+P = {"Authorization": "Bearer " + env["TOOL_PROXY_SECRET"], "X-Test-Run": "1"}
 c, t, h, ms = call("/api/tools/raise_ticket", "POST", {"mobile": "9100000204", "issue": "wifi", "priority": "P2", "summary": "API test bad issue"}, P)
 chk("proxy: Airtel 422 (issue=wifi) passed through unchanged, not stored", c == 422 and '"field":"issue"' in t, f"{c} {ms} ms")
 body = {"mobile": "9100000204", "issue": "no_internet", "priority": "P2", "summary": "API test: no internet since morning. Line test ONT_LOS. Cable check did not help."}

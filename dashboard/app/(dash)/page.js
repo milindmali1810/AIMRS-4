@@ -7,14 +7,14 @@ export default async function Overview() {
       count(*) FILTER (WHERE status='open')::int open, count(*) FILTER (WHERE status='in_progress')::int in_progress,
       count(*) FILTER (WHERE status='resolved')::int resolved, count(*) FILTER (WHERE status='escalated')::int escalated,
       count(*) FILTER (WHERE priority='P1')::int p1, count(*) FILTER (WHERE priority='P2')::int p2, count(*) FILTER (WHERE priority='P3')::int p3
-    FROM tickets WHERE source='mesa_api'`;
+    FROM tickets WHERE source='mesa_api' AND NOT is_test`;
   const active = await sql`SELECT ticket_id, mobile, priority, sla, status, created_at, issue FROM tickets
-    WHERE source='mesa_api' AND status IN ('open','in_progress') ORDER BY created_at ASC LIMIT 200`;
+    WHERE source='mesa_api' AND NOT is_test AND status IN ('open','in_progress') ORDER BY created_at ASC LIMIT 200`;
   const now = Date.now();
   const soon = active.map((t) => ({ ...t, due: slaDue(t.created_at, t.sla) }))
     .filter((t) => t.due && t.due.getTime() - now < 6 * 3600e3).sort((a, b) => a.due - b.due).slice(0, 8);
   return (<>
-    <h1>Overview</h1><p className="sub">Live figures from tickets confirmed by the Airtel ticket API. No sample data.</p>
+    <h1>Overview</h1><p className="sub">Live figures from tickets confirmed by the Airtel ticket API during calls. Test records are excluded. No sample data.</p>
     <div className="grid k4">
       {[["Total tickets", counts.total], ["Open", counts.open], ["In progress", counts.in_progress], ["Resolved", counts.resolved]].map(([l, n]) =>
         <div key={l} className="card kpi"><div className="l">{l}</div><div className="n">{n}</div></div>)}

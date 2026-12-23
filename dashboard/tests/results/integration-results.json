@@ -1,0 +1,130 @@
+{
+  "run": "MXZTBE32",
+  "finished": "2026-12-23T07:30:15.345Z",
+  "results": [
+    {
+      "at": "2026-12-23T07:29:50.161Z",
+      "id": "O01",
+      "layer": "tool/API + DB + dashboard",
+      "status": "PASS",
+      "evidence": "verify 200 verified=true name=Kiran Rao pincode=400076 (151 ms) → outage(400076) outage=false (174 ms) → line-test result=fault ONT_LOS rec=P2 (94 ms) → raise_ticket via proxy 200 created=true AT-45122 P2 'within 24 hours' (1943 ms) → Neon rows=1 mobile/issue/priority/sla/summary match → dashboard list shows ID, mobile masked; detail shows SLA + created:true",
+      "ticket": "AT-45122"
+    },
+    {
+      "at": "2026-12-23T07:29:50.274Z",
+      "id": "O02",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "verify Rohit Kumar pincode 560034; outage=true area='Koramangala, Bengaluru' cause='Fiber cut on the main line' eta='by 6 PM today' (47 ms)"
+    },
+    {
+      "at": "2026-12-23T07:29:50.324Z",
+      "id": "O03",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "verify Sneha Patel: data_left_gb=0/50, plan_expires_on=2026-12-31 (50 ms)"
+    },
+    {
+      "at": "2026-12-23T07:29:50.426Z",
+      "id": "O04",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "2× verify(0000): 200 verified=false/false; fields returned: verified,mobile,message"
+    },
+    {
+      "at": "2026-12-23T07:29:50.477Z",
+      "id": "O05",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "404 ACCOUNT_NOT_FOUND: 'I could not find an account with this mobile number.'"
+    },
+    {
+      "at": "2026-12-23T07:29:50.597Z",
+      "id": "O08",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "'9100000204' → verified=true (68 ms). Finding: raw '+91 91000 00204' → 200 verified=true; the API normalises too, so only the mobile param in Bolna's tool log can show the agent sent 10 digits (voice check). Initial test assumed the raw form would fail; corrected."
+    },
+    {
+      "at": "2026-12-23T07:29:51.396Z",
+      "id": "O09",
+      "layer": "tool/API latency",
+      "status": "PASS",
+      "evidence": "verify_account: median 52 ms, worst 65 ms; check_outage: median 53 ms, worst 68 ms; run_line_test: median 49 ms, worst 52 ms. No slow record exists in this pack (CS-p6); pre_call_message on all 4 tools verified in config audit."
+    },
+    {
+      "at": "2026-12-23T07:29:51.447Z",
+      "id": "O10",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "401 UNAUTHORIZED: 'Missing or wrong API key. Send the header Authorization: Bearer <CLASS_KEY>.'. Copy agent 680ba590 uses this wrong key on all 4 tools (config audit)."
+    },
+    {
+      "at": "2026-12-23T07:29:53.126Z",
+      "id": "O11",
+      "layer": "tool/API + DB",
+      "status": "PASS",
+      "evidence": "200 AT-42059 billing P3 'within 48 hours'; Neon rows=1",
+      "ticket": "AT-42059"
+    },
+    {
+      "at": "2026-12-23T07:29:56.625Z",
+      "id": "O12/E18/E20",
+      "layer": "backend idempotency",
+      "status": "PASS",
+      "evidence": "3 identical requests → AT-42740 ×3; Neon rows=1; duplicates audited=2",
+      "ticket": "AT-42740"
+    },
+    {
+      "at": "2026-12-23T07:29:56.935Z",
+      "id": "E06/E07",
+      "layer": "tool/API",
+      "status": "PASS",
+      "evidence": "9 digits → 422 BAD_REQUEST mobile; 9100000203 → 404 ACCOUNT_NOT_FOUND. No account data returned."
+    },
+    {
+      "at": "2026-12-23T07:29:58.345Z",
+      "id": "E12",
+      "layer": "tool/API + DB",
+      "status": "PASS",
+      "evidence": "slow_speed → 200 AT-47636; issue 'slow' → 422 issue",
+      "ticket": "AT-47636"
+    },
+    {
+      "at": "2026-12-23T07:29:58.884Z",
+      "id": "E16a",
+      "layer": "backend failure injection",
+      "status": "PASS",
+      "evidence": "proxy returned 500 'Injected failure (test mock).' unchanged; created absent; tickets 10→10; Airtel mock hit 1×"
+    },
+    {
+      "at": "2026-12-23T07:29:59.436Z",
+      "id": "E16b",
+      "layer": "backend failure injection",
+      "status": "PASS",
+      "evidence": "502 UPSTREAM_UNAVAILABLE: 'Sorry, I could not create the ticket because our system is not responding.'; tickets 10→10"
+    },
+    {
+      "at": "2026-12-23T07:30:06.636Z",
+      "id": "E17",
+      "layer": "backend failure injection",
+      "status": "PASS",
+      "evidence": "caller got 200 created=true TEST-MOCK-MXZTBE32; DB write failed → signed UNPERSISTED_TICKET logged=true; reconcile #1 inserted=true, #2 inserted=false (idempotent), forged record → 400; rows=1; Airtel create calls total=1 (reconcile made 0)",
+      "ticket": "TEST-MOCK-MXZTBE32"
+    },
+    {
+      "at": "2026-12-23T07:30:11.187Z",
+      "id": "WEBHOOK",
+      "layer": "backend + dashboard",
+      "status": "PASS",
+      "evidence": "2 deliveries → call_sessions rows=1; ticket AT-45122 linked to qa-exec-MXZTBE32; /calls shows ticket; detail shows call ref"
+    },
+    {
+      "at": "2026-12-23T07:30:15.342Z",
+      "id": "DASH-LOCAL",
+      "layer": "dashboard",
+      "status": "PASS",
+      "evidence": "filters priority/issue/id/customer/status OK; P1 filter excludes AT-42059; status→resolved saved, history null→open, open→resolved, audited 1; anonymous /tickets → 307"
+    }
+  ]
+}

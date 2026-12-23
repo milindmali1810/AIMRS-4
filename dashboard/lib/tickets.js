@@ -3,7 +3,7 @@ import { hmacHex } from "./session";
 import { ISSUES, PRIORITIES, normId } from "./format";
 
 // Persist a ticket ONLY from a confirmed Airtel API response. Idempotent on ticket_id.
-export async function persistConfirmedTicket({ request, response, latencyMs, actor = "bolna_tool_proxy" }) {
+export async function persistConfirmedTicket({ request, response, latencyMs, actor = "bolna_tool_proxy", isTest = false }) {
   if (!(response && response.created === true && typeof response.ticket_id === "string" && response.ticket_id))
     return { persisted: false, reason: "not_confirmed" };
   const mobile = String(response.mobile ?? request.mobile ?? "");
@@ -19,10 +19,10 @@ export async function persistConfirmedTicket({ request, response, latencyMs, act
       RETURNING id
     )
     INSERT INTO tickets (ticket_id, source, customer_id, mobile, issue, priority, sla, summary, api_message,
-                         api_request, api_response, api_latency_ms)
+                         api_request, api_response, api_latency_ms, is_test)
     SELECT ${response.ticket_id}, 'mesa_api', c.id, ${mobile}, ${issue}, ${priority}, ${response.sla ?? null},
            ${request.summary ?? null}, ${response.message ?? null},
-           ${JSON.stringify(request)}::jsonb, ${JSON.stringify(response)}::jsonb, ${latencyMs ?? null}
+           ${JSON.stringify(request)}::jsonb, ${JSON.stringify(response)}::jsonb, ${latencyMs ?? null}, ${isTest === true}
     FROM c
     ON CONFLICT (ticket_id) DO NOTHING
     RETURNING id`;
@@ -45,7 +45,7 @@ export async function persistWithRetry(args, attempts = 3) {
   }
   // Database unavailable after Airtel confirmed creation: keep a signed copy for reconciliation.
   // Never re-call the Airtel create endpoint for this.
-  const record = JSON.stringify({ request: args.request, response: args.response, latencyMs: args.latencyMs, at: new Date().toISOString() });
+  const record = JSON.stringify({ request: args.request, response: args.response, latencyMs: args.latencyMs, isTest: args.isTest === true, at: new Date().toISOString() });
   const sig = await hmacHex(process.env.TOOL_PROXY_SECRET, record);
   console.error("UNPERSISTED_TICKET", JSON.stringify({ record, sig }), String(lastErr?.message || lastErr));
   return { persisted: false, reason: "db_unavailable" };

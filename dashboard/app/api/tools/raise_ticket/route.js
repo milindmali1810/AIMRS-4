@@ -41,7 +41,7 @@ export async function POST(req) {
   try { json = JSON.parse(text); } catch {}
 
   const ok = upstream.status === 200 && json && json.created === true;
-  const p = ok ? await persistWithRetry({ request: forward, response: json, latencyMs }) : { persisted: false, reason: "not_confirmed" };
+  const p = ok ? await persistWithRetry({ request: forward, response: json, latencyMs, isTest: req.headers.get("x-test-run") === "1" }) : { persisted: false, reason: "not_confirmed" };
   console.log("RAISE_TICKET", JSON.stringify({ status: upstream.status, created: json?.created === true, ticket_id: json?.ticket_id ?? null, latencyMs, persisted: p.persisted, reason: p.reason ?? null }));
 
   return new Response(text, { status: upstream.status, headers: { "Content-Type": upstream.headers.get("content-type") || "application/json", "Cache-Control": "no-store" } });

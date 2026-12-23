@@ -12,6 +12,6 @@ export async function POST(req) {
       !safeEqual(await hmacHex(process.env.TOOL_PROXY_SECRET, record), sig))
     return Response.json({ error: "INVALID_SIGNATURE" }, { status: 400 });
   const r = JSON.parse(record);
-  const res = await persistConfirmedTicket({ request: r.request, response: r.response, latencyMs: r.latencyMs, actor: `reconcile:${session.sub}` });
+  const res = await persistConfirmedTicket({ request: r.request, response: r.response, latencyMs: r.latencyMs, isTest: r.isTest === true, actor: `reconcile:${session.sub}` });
   return Response.json(res);
 }

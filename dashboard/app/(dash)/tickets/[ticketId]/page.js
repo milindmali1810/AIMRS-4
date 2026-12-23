@@ -17,7 +17,7 @@ export default async function TicketDetail({ params }) {
   const notes = await sql`SELECT * FROM ticket_notes WHERE ticket_pk = ${t.id} ORDER BY created_at DESC`;
   const due = slaDue(t.created_at, t.sla);
   return (<>
-    <h1 className="mono">{t.ticket_id} {t.source === "demo" && <span className="pill demo">DEMO</span>}</h1>
+    <h1 className="mono">{t.ticket_id} {t.source === "demo" && <span className="pill demo">DEMO</span>}{t.is_test && <span className="pill demo">TEST</span>}</h1>
     <p className="sub"><span className={`pill s-${t.status}`}>{STATUS_LABEL[t.status]}</span> &nbsp;
       <span className={`pill p-${t.priority}`}>{t.priority}</span> &nbsp; {ISSUE_LABEL[t.issue]} · created {fmtIST(t.created_at)}</p>
     <div className="grid k2">
