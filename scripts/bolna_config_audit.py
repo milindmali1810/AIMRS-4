@@ -25,7 +25,7 @@ for rule, pat in [("consent rule (clear yes, maybe != yes)", r"clear yes.*\"Mayb
                   ("no line test on outage", r"outage true.*Do NOT run a line test"), ("no line test on data 0", r"data_left_gb is 0.*Do NOT check outages or run a line test"),
                   ("never claim ticket without created true", r"no created true.*could not be created"), ("repeat same ID, never new ticket", r"read the SAME ID again"),
                   ("human request -> ticket offer, no dialling", r"can't connect you to a person"), ("verify before details", r"no account details before verify_account"),
-                  ("+91 normalisation + read-back", r"Strip \"\+91\".*Read the 10 digits back"), ("failure line + one retry", r"Retry once"), ("language follow/switch", r"If they switch, you switch")]:
+                  ("digit joining, double/triple, 91 kept + read-back", r"Join the digits.*Never tell the caller to drop 91.*read them back one by one"), ("failure line + one retry", r"Retry once"), ("language follow/switch", r"If they switch, you switch")]:
     chk("Prompt rules (presence only, not behaviour)", rule, re.search(pat, prompt, re.S) is not None, "")
 exp = {"verify_account": ("GET", f"{MESA}/accounts", {"mobile", "account_last4"}, "Thank you. One moment while I check your account."),
        "check_outage": ("GET", f"{MESA}/outages", {"pincode"}, "Let me check for any network issue in your area."),

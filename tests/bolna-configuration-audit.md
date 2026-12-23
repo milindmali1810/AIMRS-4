@@ -1,12 +1,12 @@
 # Bolna configuration audit
 
-Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 12:56:22 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
+Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` at 2026-12-23 13:17:48 IST by `scripts/bolna_config_audit.py`. Secrets compared by equality only.
 
 | Area | Check | Result | Actual |
 |---|---|---|---|
 | Identity | Agent ID | PASS | bf790f18-bdb0-4187-8de2-1193c218daf1 |
 | Identity | Agent name | PASS | Airtel Internet Support |
-| Prompt | English system prompt == bolna/system_prompt.md | PASS | 5958 chars |
+| Prompt | English system prompt == bolna/system_prompt.md | PASS | 6554 chars |
 | Prompt | Hindi-track system prompt == repo prompt | PASS |  |
 | Prompt | Welcome message (English) == user's opening script | PASS | Hello! Thank you for calling Airtel Internet Support. I'm yo |
 | Prompt | Hindi welcome == user's Hindi opening | PASS |  |
@@ -18,7 +18,7 @@ Live agent `bf790f18-bdb0-4187-8de2-1193c218daf1` read via `GET /v2/agent/{id}` 
 | Prompt rules (presence only, not behaviour) | repeat same ID, never new ticket | PASS |  |
 | Prompt rules (presence only, not behaviour) | human request -> ticket offer, no dialling | PASS |  |
 | Prompt rules (presence only, not behaviour) | verify before details | PASS |  |
-| Prompt rules (presence only, not behaviour) | +91 normalisation + read-back | PASS |  |
+| Prompt rules (presence only, not behaviour) | digit joining, double/triple, 91 kept + read-back | PASS |  |
 | Prompt rules (presence only, not behaviour) | failure line + one retry | PASS |  |
 | Prompt rules (presence only, not behaviour) | language follow/switch | PASS |  |
 | Tools | Exactly the 4 official tool names | PASS | check_outage, raise_ticket, run_line_test, verify_account |

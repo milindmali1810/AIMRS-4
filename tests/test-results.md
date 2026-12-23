@@ -30,3 +30,21 @@ Run on 23 Dec 2026, 12:55–13:05 IST. Every number below comes from an executed
 - **Test assumption corrected:** O08 originally expected the API to reject a raw `+91` number. The API accepts it, so the test was corrected and the product was unchanged.
 - **Gap found and fixed:** API-test tickets were counted in dashboard KPIs. Fixed by migration 002 (`is_test`), the `X-Test-Run` header, a TEST badge and KPI exclusion. Deployed and re-verified.
 - **Open:** O07/E02 deviation (see above).
+
+## Live call 1: execution e9701ad1, 13:11 IST, owner's web call. Result: FAIL, then fixed
+**Observed in the transcript:** the caller said 9100000204 in pieces ("nine one" / "double zero triple zero"), and the agent replied after each piece. It told the caller to drop "91", rejected partial numbers, and never verified the test account. When the caller asked for a human, it ended the call without a ticket (account unverified, as the prompt requires).
+
+**Root causes:**
+1. Endpointing was 200 ms, so every pause ended the caller's turn.
+2. The prompt said "strip +91", so the LLM treated the 91 at the start of a real number as a country prefix.
+3. There was no rule for "double/triple/N times", and no rule to join digits across turns.
+
+**Fix (live at 13:16 IST, read back via the API):**
+- Endpointing 200 → 600 ms and incremental_delay 300 → 900 ms.
+- New prompt rules:
+  - join digits across turns;
+  - expand double, triple and "N times";
+  - 91 is valid, so drop it only when there are 12 digits;
+  - with fewer than 10 digits, say "Okay, go on.";
+  - read the number back once all 10 digits are in.
+- Config audit after the fix: 53 checks, 52 PASS, 1 BLOCKED. A re-test call is needed.
